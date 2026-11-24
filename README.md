@@ -1,7 +1,6 @@
 # Resume Enhancer (offline)
 
-A local web app that rewrites your resume with a small on-device LLM (**Gemma 3 1B** via Ollama).
-Nothing leaves your computer.
+Local-First AI Resume Enhancer & Cover Letter Generator is a privacy-focused, offline-capable career optimization suite engineered to run entirely on standard consumer hardware using quantized 1B and 2B parameter local Large Language Models (LLMs). Designed to eliminate cloud API costs and third-party data exposure, the system ingests a user's base resume alongside a target job description to perform automated gap analysis, Applicant Tracking System (ATS) keyword extraction, and semantic alignment. Its dual-model architecture intelligently routes tasks for optimal speed and quality—utilizing a lightweight 1B model for rapid parsing, keyword matching, and structural formatting, while leveraging a 2B model for nuanced contextual rewriting, impact-driven bullet point enhancement, and persuasive, role-specific cover letter synthesis. Running locally with low-latency inference on standard CPUs and entry-level GPUs, the platform exports clean, ATS-compliant documents while guaranteeing that sensitive personal and employment records never leave the user's machine.
 
 ## Features
 - **Upload any format:** PDF, Word (.docx), Apple Pages (.pages), ODT, RTF, TXT/MD, or paste text.
