@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F8FC">
+  <title>Resume Enhancer</title>
+  <script>
+    // Apply the saved theme before first paint (light is the default).
+    (function () {
+      var t = "light";
+      try { t = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- Line icons in the style of SF Symbols (inline, so the app stays offline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 3.5 11.6 8a2 2 0 0 0 1.3 1.3L17.5 11l-4.6 1.6a2 2 0 0 0-1.3 1.3L10 18.5l-1.6-4.6a2 2 0 0 0-1.3-1.3L2.5 11l4.6-1.7A2 2 0 0 0 8.4 8z"/><path d="M18.5 3v4M16.5 5h4M19 16v3M17.5 17.5h3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 14v3.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M15.5 5.5 18.5 8.5M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4M12 8v4.5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v.5a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM9 11h6M9 15h4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/></symbol>
+    <symbol id="i-letter" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5v-14A1.5 1.5 0 0 1 6 5h7a1.5 1.5 0 0 1 1.5 1.5v14M14.5 10H18a1.5 1.5 0 0 1 1.5 1.5v9M3 20.5h18M8 9h3M8 12.5h3M8 16h3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-number" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M5 9h15M4 15h15"/></symbol>
+    <symbol id="i-richtext" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M8.5 12l1.3 5 1.7-4 1.7 4 1.3-5"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M8.5 17v-4.5h1.3a1.3 1.3 0 0 1 0 2.6H8.5M13 17v-4.5h.8a2.2 2.2 0 0 1 0 4.5zM17.5 12.5h-1.6V17M15.9 14.8h1.3"/></symbol>
+  </defs>
+</svg>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="app-icon"><svg class="i"><use href="#i-doc"/></svg></span>
+      <span class="brand-name">Resume Enhancer</span>
+    </div>
+    <div class="nav-title" aria-hidden="true">Your Resume</div>
+    <div class="nav-actions">
+      <label class="model-pill" title="Local AI model (Ollama)">
+        <span id="statusDot" class="dot"></span>
+        <svg class="i sm"><use href="#i-cpu"/></svg>
+        <select id="model" aria-label="Model"></select>
+      </label>
+      <button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i sun"><use href="#i-sun"/></svg>
+        <svg class="i moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="hero">
+    <span class="eyebrow"><svg class="i sm"><use href="#i-sparkles"/></svg>On-device AI · 100% private</span>
+    <h1 class="large-title">Your resume, <span class="grad">elevated.</span></h1>
+    <p class="hero-sub">Rewrite, tailor and export a polished, ATS-ready resume, powered by AI that never leaves this device.</p>
+    <div class="trust">
+      <span class="trust-pill"><svg class="i sm"><use href="#i-lock"/></svg>Stays on your device</span>
+      <span class="trust-pill"><svg class="i sm"><use href="#i-check-circle"/></svg>Fact-checked rewrites</span>
+      <span class="trust-pill"><svg class="i sm"><use href="#i-target"/></svg>Job-matched keywords</span>
+    </div>
+  </div>
+
+  <div id="banner" class="banner hidden" role="alert">
+    <svg class="i"><use href="#i-warn"/></svg><div id="bannerText"></div>
+  </div>
+
+  <main class="layout">
+    <section class="col">
+      <div class="group">
+        <div class="group-header">Resume</div>
+        <div class="card">
+          <label id="drop" class="drop">
+            <input id="file" type="file" accept="{{ accept }}" hidden>
+            <span class="drop-icon"><svg class="i lg"><use href="#i-upload"/></svg></span>
+            <span class="drop-title">Choose a File</span>
+            <span class="drop-sub">or drop it here · PDF, Word, Pages, ODT, RTF, TXT</span>
+          </label>
+          <div id="fileInfo" class="file-info hidden"></div>
+        </div>
+        <div class="card list">
+          <button id="pasteBtn" class="cell">
+            <span class="cell-icon blue"><svg class="i"><use href="#i-paste"/></svg></span>
+            <span class="cell-label">Paste Text Instead</span>
+            <svg class="i sm chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <details id="extractedBox" class="hidden">
+            <summary class="cell">
+              <span class="cell-icon gray"><svg class="i"><use href="#i-text"/></svg></span>
+              <span class="cell-label">Extracted Text</span>
+              <span class="cell-value">Review</span>
+              <svg class="i sm chevron rot"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="cell-body">
+              <textarea id="source" rows="14" spellcheck="false" placeholder="Paste your resume here…"></textarea>
+            </div>
+          </details>
+        </div>
+        <div class="group-footer">Check the extracted text and fix anything that was read wrong.</div>
+      </div>
+
+      <div class="group">
+        <div class="group-header">Mode</div>
+        <div class="card">
+          <div class="segmented" role="tablist">
+            <span class="seg-thumb"></span>
+            <button class="seg-btn active" data-mode="enhance"><svg class="i sm"><use href="#i-sparkles"/></svg>Enhance</button>
+            <button class="seg-btn" data-mode="tailor"><svg class="i sm"><use href="#i-target"/></svg>Tailor</button>
+            <button class="seg-btn" data-mode="letter"><svg class="i sm"><use href="#i-letter"/></svg>Cover Letter</button>
+          </div>
+          <p id="modeHelp" class="help">Rewrites every section with stronger action verbs, cleaner structure and ATS-friendly formatting. Facts stay the same.</p>
+          <div id="jdBox" class="hidden">
+            <div class="field-label"><svg class="i sm"><use href="#i-briefcase"/></svg> Job Description</div>
+            <textarea id="jd" rows="8" placeholder="Paste the full job posting here…"></textarea>
+          </div>
+          <div id="letterBox" class="hidden">
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label"><svg class="i sm"><use href="#i-building"/></svg> Company</span>
+                <input id="company" type="text" placeholder="Found in the posting" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label"><svg class="i sm"><use href="#i-person"/></svg> Addressed To</span>
+                <input id="manager" type="text" placeholder="Hiring Manager" autocomplete="off">
+              </label>
+            </div>
+            <div class="field-label">Tone</div>
+            <div class="segmented tone-seg">
+              <span class="seg-thumb"></span>
+              <button class="tone-btn active" data-tone="professional">Professional</button>
+              <button class="tone-btn" data-tone="enthusiastic">Enthusiastic</button>
+              <button class="tone-btn" data-tone="concise">Concise</button>
+            </div>
+          </div>
+        </div>
+        <div id="summaryCard" class="card list">
+          <label class="cell">
+            <span class="cell-icon green"><svg class="i"><use href="#i-text"/></svg></span>
+            <span class="cell-label">Add Summary if Missing</span>
+            <span class="switch"><input id="addSummary" type="checkbox" checked><span class="knob"></span></span>
+          </label>
+        </div>
+        <button id="runBtn" class="btn-filled" disabled>
+          <svg class="i"><use href="#i-sparkles"/></svg><span id="runLabel">Enhance Resume</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="col wide">
+      <div class="group grow">
+        <div class="group-header row-between">
+          <span>Result</span>
+        </div>
+        <div class="card result">
+          <div id="docSwitch" class="segmented doc-seg hidden">
+            <span class="seg-thumb"></span>
+            <button class="doc-btn active" data-doc="resume"><svg class="i sm"><use href="#i-doc"/></svg>Resume</button>
+            <button class="doc-btn" data-doc="letter"><svg class="i sm"><use href="#i-letter"/></svg>Cover Letter</button>
+          </div>
+          <div class="segmented tabs-seg">
+            <span class="seg-thumb"></span>
+            <button class="tab active" data-view="preview"><svg class="i sm"><use href="#i-eye"/></svg>Preview</button>
+            <button class="tab" data-view="edit"><svg class="i sm"><use href="#i-pencil"/></svg>Edit</button>
+            <button class="tab" data-view="compare"><svg class="i sm"><use href="#i-clock"/></svg>Original</button>
+          </div>
+
+          <div id="progress" class="progress hidden">
+            <div class="progress-row">
+              <span class="spinner"></span>
+              <span id="progressText">Starting…</span>
+              <button id="stopBtn" class="btn-plain danger"><svg class="i sm"><use href="#i-stop"/></svg>Stop</button>
+            </div>
+            <div class="bar"><span id="barFill"></span></div>
+          </div>
+
+          <div id="keywords" class="keywords hidden">
+            <div class="score-row">
+              <div id="ringBefore" class="ring">
+                <svg viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="27"/><circle class="val" cx="32" cy="32" r="27" pathLength="100"/></svg>
+                <div class="ring-num"><span id="scoreBefore" class="score-num">–</span><small>Before</small></div>
+              </div>
+              <svg class="i chevron-mid"><use href="#i-chevron"/></svg>
+              <div id="ringAfter" class="ring after">
+                <svg viewBox="0 0 64 64">
+                  <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34C759"/><stop offset="1" stop-color="#00C7BE"/></linearGradient></defs>
+                  <circle class="track" cx="32" cy="32" r="27"/><circle class="val" cx="32" cy="32" r="27" pathLength="100"/>
+                </svg>
+                <div class="ring-num"><span id="scoreAfter" class="score-num">…</span><small>After</small></div>
+              </div>
+              <div class="score-copy">
+                <div class="score-title">Job Match</div>
+                <p class="score-note">How many of the job's key skills your resume mentions. Only add missing ones if they're true for you.</p>
+              </div>
+            </div>
+            <div id="chips" class="chips"></div>
+          </div>
+
+          <div id="notes" class="notes hidden"></div>
+
+          <div id="empty" class="empty">
+            <div class="empty-art" aria-hidden="true">
+              <div class="sheet-card back"></div>
+              <div class="sheet-card mid"></div>
+              <div class="sheet-card front">
+                <span class="pl head"></span><span class="pl sub"></span>
+                <span class="pl rule"></span>
+                <span class="pl"></span><span class="pl w80"></span><span class="pl w65"></span>
+                <span class="pl rule"></span>
+                <span class="pl w90"></span><span class="pl w70"></span>
+              </div>
+              <span class="spark s1"><svg class="i"><use href="#i-sparkles"/></svg></span>
+              <span class="spark s2"><svg class="i sm"><use href="#i-sparkles"/></svg></span>
+            </div>
+            <p class="empty-title">Your polished resume appears here</p>
+            <p class="empty-sub">Upload a resume, choose Enhance or Tailor to Job, and watch it being rewritten live.</p>
+          </div>
+          <div id="preview" class="paper hidden"></div>
+          <textarea id="editor" class="editor hidden" spellcheck="true"></textarea>
+          <pre id="original" class="original hidden"></pre>
+
+          <div id="exportBar" class="export hidden">
+            <span class="export-hint">Ready to send? Save a copy in any format.</span>
+            <button id="copyBtn" class="btn-tinted"><svg class="i sm"><use href="#i-copy"/></svg><span>Copy</span></button>
+            <button id="downloadBtn" class="btn-filled compact"><svg class="i sm"><use href="#i-download"/></svg><span>Download</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- iOS action sheet: choose download format -->
+<div id="sheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-group">
+      <div class="sheet-head">
+        <div id="sheetTitle" class="sheet-title">Download As</div>
+        <div id="sheetSub" class="sheet-sub">Choose a format for your enhanced resume.</div>
+      </div>
+      <button class="sheet-opt" data-format="pdf"><svg class="i"><use href="#i-pdf"/></svg><span>PDF</span><small>Best for applying</small></button>
+      <button class="sheet-opt" data-format="docx"><svg class="i"><use href="#i-richtext"/></svg><span>Word Document</span><small>Opens in Pages</small></button>
+      <button class="sheet-opt" data-format="txt"><svg class="i"><use href="#i-text"/></svg><span>Plain Text</span><small>For online forms</small></button>
+      <button class="sheet-opt" data-format="html"><svg class="i"><use href="#i-globe"/></svg><span>Web Page</span><small>.html</small></button>
+      <button class="sheet-opt" data-format="md"><svg class="i"><use href="#i-number"/></svg><span>Markdown</span><small>.md</small></button>
+    </div>
+    <button id="sheetCancel" class="sheet-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- iOS-style HUD -->
+<div id="hud" class="hud" role="status" aria-live="polite">
+  <svg class="i"><use href="#i-check"/></svg><span id="hudText">Copied</span>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
